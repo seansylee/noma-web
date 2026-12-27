@@ -1,0 +1,103 @@
+[
+  {
+    "category": "short-link-place",
+    "description": "Standard maps.app.goo.gl short link, the dominant format produced by the iOS/Android Share sheet for a single place. Indistinguishable from a shared list until the redirect is resolved.",
+    "input": "https://maps.app.goo.gl/1a2B3c4D5e6F7g8H",
+    "expected": { "type": "place", "url": "https://maps.app.goo.gl/1a2B3c4D5e6F7g8H" },
+    "verified": false
+  },
+  {
+    "category": "short-link-with-surrounding-text",
+    "description": "Android share sheets often prepend the place name as plain text before the URL on its own line.",
+    "input": "Spinasse · Italian restaurant\nhttps://maps.app.goo.gl/9Zz8Yy7Xx6Ww5Vv4",
+    "expected": { "type": "place", "url": "https://maps.app.goo.gl/9Zz8Yy7Xx6Ww5Vv4" },
+    "verified": false
+  },
+  {
+    "category": "legacy-short-link",
+    "description": "Older goo.gl/maps short link format, still occasionally seen from older Maps clients or previously-copied links.",
+    "input": "https://goo.gl/maps/AbCdEfGhIjKlMnOp",
+    "expected": { "type": "place", "url": "https://goo.gl/maps/AbCdEfGhIjKlMnOp" },
+    "verified": false
+  },
+  {
+    "category": "place-permalink",
+    "description": "Resolved address-bar permalink for a single place, as documented by Google Maps URL format guides.",
+    "input": "https://www.google.com/maps/place/Spinasse/@47.6615,-122.3241,17z",
+    "expected": { "type": "place", "url": "https://www.google.com/maps/place/Spinasse/@47.6615,-122.3241,17z" },
+    "verified": false
+  },
+  {
+    "category": "place-id-query",
+    "description": "Place resolved via an explicit place_id query parameter rather than a name segment.",
+    "input": "https://www.google.com/maps/place/?q=place_id:ChIJrTLr-GyuEmsRBfy61i59si0",
+    "expected": {
+      "type": "place",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJrTLr-GyuEmsRBfy61i59si0"
+    },
+    "verified": false
+  },
+  {
+    "category": "cid-link",
+    "description": "Legacy CID-based place link, still occasionally produced by older Maps surfaces.",
+    "input": "https://www.google.com/maps?cid=12345678901234567890",
+    "expected": { "type": "place", "url": "https://www.google.com/maps?cid=12345678901234567890" },
+    "verified": false
+  },
+  {
+    "category": "maps-google-com-legacy",
+    "description": "Legacy maps.google.com host, sometimes emitted by third-party integrations embedding an older-style link.",
+    "input": "https://maps.google.com/?cid=98765432109876543210",
+    "expected": { "type": "place", "url": "https://maps.google.com/?cid=98765432109876543210" },
+    "verified": false
+  },
+  {
+    "category": "saved-list",
+    "description": "Resolved 'Saved list' share link. Google's own share sheet always hands out the short-link form for lists; this is the documented long-form shape a short link resolves to.",
+    "input": "https://www.google.com/maps/placelists/list/Qm9vZ2xlTGlzdA",
+    "expected": { "type": "list", "url": "https://www.google.com/maps/placelists/list/Qm9vZ2xlTGlzdA" },
+    "verified": false
+  },
+  {
+    "category": "coordinates-only",
+    "description": "A bare map viewport (no specific place or list) — out of scope for saving.",
+    "input": "https://www.google.com/maps/@47.6615,-122.3241,17z",
+    "expected": { "type": "unsupported", "url": "https://www.google.com/maps/@47.6615,-122.3241,17z" },
+    "verified": false
+  },
+  {
+    "category": "search-results",
+    "description": "A search-results URL rather than a specific place — out of scope for saving.",
+    "input": "https://www.google.com/maps/search/best+ramen+seattle",
+    "expected": { "type": "unsupported", "url": "https://www.google.com/maps/search/best+ramen+seattle" },
+    "verified": false
+  },
+  {
+    "category": "directions",
+    "description": "A directions URL between two points — out of scope for saving.",
+    "input": "https://www.google.com/maps/dir/Seattle,+WA/Portland,+OR",
+    "expected": { "type": "unsupported", "url": "https://www.google.com/maps/dir/Seattle,+WA/Portland,+OR" },
+    "verified": false
+  },
+  {
+    "category": "malformed-link",
+    "description": "Truncated/corrupted share payload (e.g. a copy-paste error).",
+    "input": "https://maps.app.goo.gl/",
+    "expected": { "type": "place", "url": "https://maps.app.goo.gl/" },
+    "verified": false
+  },
+  {
+    "category": "non-google-url",
+    "description": "A link to a competing maps or review product, shared by mistake or from a multi-provider share sheet.",
+    "input": "https://www.yelp.com/biz/spinasse-seattle",
+    "expected": { "type": "unsupported", "url": "https://www.yelp.com/biz/spinasse-seattle" },
+    "verified": false
+  },
+  {
+    "category": "plain-text-no-url",
+    "description": "Share payload that never contained a URL at all (e.g. a contact card or unrelated text shared to the app by mistake).",
+    "input": "Give me a call when you get this!",
+    "expected": { "type": "unsupported", "url": "Give me a call when you get this!" },
+    "verified": false
+  }
+]
